@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Task Manager</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <section id="auth" class="panel narrow">
+    <h1>Smart Task Manager</h1>
+    <p class="muted">Plan your day, track what is overdue.</p>
+    <form id="authForm">
+      <input id="name" placeholder="Your name" autocomplete="name" hidden>
+      <input id="email" type="email" placeholder="Email" autocomplete="email" required>
+      <input id="password" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" required>
+      <button id="authBtn">Log in</button>
+    </form>
+    <p class="muted"><a href="#" id="toggle">New here? Create an account</a></p>
+    <p id="authMsg" class="error" role="alert"></p>
+  </section>
+
+  <main id="app" hidden>
+    <header>
+      <h1>Smart Task Manager</h1>
+      <div><span id="who"></span> <button id="logout" class="ghost">Log out</button></div>
+    </header>
+
+    <div id="stats" class="stats"></div>
+
+    <form id="taskForm" class="panel">
+      <input id="title" placeholder="What needs doing?" maxlength="120" required>
+      <input id="description" placeholder="Notes (optional)">
+      <div class="row">
+        <input id="category" placeholder="Category, e.g. Work" list="cats">
+        <select id="priority"><option>Low</option><option selected>Medium</option><option>High</option></select>
+        <select id="status"><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+        <input id="deadline" type="date">
+      </div>
+      <div class="row">
+        <button id="saveBtn">Add task</button>
+        <button type="button" id="cancelBtn" class="ghost" hidden>Cancel edit</button>
+      </div>
+      <p id="formMsg" class="error" role="alert"></p>
+    </form>
+
+    <div class="row filters">
+      <input id="search" placeholder="Search by task name">
+      <select id="fStatus"><option value="">Any status</option><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+      <select id="fPriority"><option value="">Any priority</option><option>Low</option><option>Medium</option><option>High</option></select>
+      <input id="fCategory" placeholder="Category" list="cats">
+      <datalist id="cats"></datalist>
+    </div>
+
+    <ul id="list" class="list"></ul>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
